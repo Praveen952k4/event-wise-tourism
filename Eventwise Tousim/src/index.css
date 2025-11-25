@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    color-scheme: light dark;
+    color: rgba(0, 0, 0, 0.87);
+    background-color: #ffffff;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Hide scrollbar for IE, Edge and Firefox */
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+
+/* Smooth scrolling */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Mobile touch optimization */
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+    .btn-primary {
+        @apply bg-primary-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors duration-200;
+    }
+    .btn-primary:hover {
+        @apply bg-primary-700;
+    }
+    .btn-secondary {
+        @apply bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg transition-colors duration-200;
+    }
+    .btn-secondary:hover {
+        @apply bg-gray-300;
+    }
+    .card {
+        @apply bg-white rounded-xl shadow-md p-6 transition-shadow duration-200;
+    }
+    .card:hover {
+        @apply shadow-lg;
+    }
+    .input-field {
+        @apply w-full px-4 py-2 border border-gray-300 rounded-lg outline-none;
+    }
+    .input-field:focus {
+        @apply ring-2 ring-primary-500 border-transparent;
+    }
+}
+
+
+/* Animations for mobile */
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate-slide-in-up {
+    animation: slideInUp 0.3s ease-out;
+}
